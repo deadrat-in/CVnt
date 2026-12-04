@@ -1,6 +1,7 @@
 import schema from '@jsonresume/schema'
 import * as theme from 'jsonresume-theme-even'
 import { readFile, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
 import { text } from 'node:stream/consumers'
 import { promisify } from 'node:util'
 import { describe, expect, it, vi } from 'vitest'
@@ -10,9 +11,7 @@ import { init, pdf, render, validate } from '../src/index.js'
 vi.mock('node:fs/promises', async () => ({
   readFile: vi
     .fn()
-    .mockResolvedValueOnce(
-      JSON.stringify({ name: 'resumed', version: '0.0.0' }),
-    ),
+    .mockResolvedValueOnce(JSON.stringify({ name: 'folio', version: '0.0.0' })),
   writeFile: vi.fn(),
 }))
 
@@ -371,6 +370,60 @@ describe('export', () => {
     expect(pdf).toHaveBeenCalledWith('rendered', resume, theme, {
       args: ['--no-sandbox'],
     })
+  })
+
+  it('exports a resume with multi-page, width, height, and format options', async () => {
+    const resume = {}
+
+    vi.mocked(readFile).mockResolvedValueOnce(JSON.stringify(resume))
+    vi.mocked(render).mockResolvedValueOnce('rendered')
+    vi.mocked(pdf).mockResolvedValueOnce(new TextEncoder().encode('pdf'))
+
+    await cli.parse([
+      '',
+      '',
+      'export',
+      '--theme',
+      'jsonresume-theme-even',
+      '--multi-page',
+      '--width',
+      '210mm',
+      '--height',
+      '297mm',
+      '--format',
+      'A4',
+    ])
+
+    expect(pdf).toHaveBeenCalledTimes(1)
+    expect(pdf).toHaveBeenCalledWith('rendered', resume, theme, {
+      args: [],
+      multiPage: true,
+      width: '210mm',
+      height: '297mm',
+      format: 'A4',
+    })
+  })
+
+  it('supports CommonJS themes', async () => {
+    const resume = {}
+    const cjsThemePath = resolve('examples/with-local-theme/theme/index.js')
+
+    vi.mocked(readFile).mockResolvedValueOnce(JSON.stringify(resume))
+    vi.mocked(render).mockResolvedValueOnce('cjs-rendered')
+    vi.mocked(pdf).mockResolvedValueOnce(new TextEncoder().encode('pdf'))
+
+    await cli.parse(['', '', 'export', '--theme', cjsThemePath])
+
+    expect(render).toHaveBeenCalledWith(
+      resume,
+      expect.objectContaining({ render: expect.any(Function) }),
+    )
+    expect(pdf).toHaveBeenCalledWith(
+      'cjs-rendered',
+      resume,
+      expect.objectContaining({ render: expect.any(Function) }),
+      { args: [] },
+    )
   })
 })
 

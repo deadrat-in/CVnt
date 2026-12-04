@@ -1,23 +1,18 @@
-# Resumed
+# Folio
 
-[![npm package version](https://img.shields.io/npm/v/resumed)](https://www.npmjs.com/package/resumed)
-[![Build status](https://img.shields.io/github/actions/workflow/status/rbardini/resumed/main.yml)](https://github.com/rbardini/resumed/actions)
-[![Code coverage](https://img.shields.io/codecov/c/github/rbardini/resumed.svg)](https://codecov.io/gh/rbardini/resumed)
-[![Dependencies status](https://img.shields.io/librariesio/release/npm/resumed)](https://libraries.io/npm/resumed)
+👔 Lightweight [JSON Resume](https://jsonresume.org/) CLI and library with **single-page PDF export as the default**, based on [`rbardini/resumed`](https://github.com/rbardini/resumed).
 
-👔 Lightweight [JSON Resume](https://jsonresume.org/) builder, no-frills [alternative to resume-cli](#motivation).
-
-- 🗜️ Small (~180 LOC)
-- 📦 Pure ESM package
+- 📄 Single-page exact-height PDF export by default (works with any theme)
+- 📦 Pure ESM package with ESM & CommonJS theme support
 - 🧩 CLI and Node.js API
 - 🤖 TypeScript typings
 - ⏱️ Async render support
-- 🧪 100% code coverage
+- 🧪 Full test coverage
 
 ## Installation
 
 ```shell
-npm install resumed jsonresume-theme-even # or your theme of choice
+npm install folio jsonresume-theme-even # or your theme of choice
 ```
 
 ## Usage

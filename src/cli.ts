@@ -4,7 +4,7 @@ import { styleText } from 'node:util'
 import sade from 'sade'
 import stripJsonComments from 'strip-json-comments'
 import { init, pdf, render, validate } from './index.js'
-import type { Resume, Theme } from './types.js'
+import type { PDFRenderOptions, Resume, Theme } from './types.js'
 import { readInput } from './utils.js'
 
 type RenderOptions = {
@@ -14,6 +14,11 @@ type RenderOptions = {
 }
 
 type ExportOptions = RenderOptions & {
+  'single-page'?: boolean
+  'multi-page'?: boolean
+  width?: string
+  height?: string
+  format?: PDFRenderOptions['format']
   'puppeteer-arg'?: string | string[]
 }
 
@@ -59,7 +64,16 @@ const getThemeModule = async (resume: Resume, theme?: string) => {
   }
 
   try {
-    return (await import(themeName)) as Theme
+    const mod = await import(themeName)
+    return (
+      typeof mod.render === 'function'
+        ? mod
+        : typeof mod.default?.render === 'function'
+          ? mod.default
+          : typeof mod.default?.default?.render === 'function'
+            ? mod.default.default
+            : (mod.default ?? mod)
+    ) as Theme
   } catch {
     throw new Error(
       `Could not load theme ${styleText('yellow', themeName)}. Is it installed?`,
@@ -97,6 +111,11 @@ cli
   .command('export [filename]', 'Export resume to PDF')
   .option('-o, --output', 'Output filename')
   .option('-t, --theme', 'Theme to use')
+  .option('-s, --single-page', 'Render exact-height single-page PDF (default)')
+  .option('-m, --multi-page', 'Render standard multi-page PDF')
+  .option('-w, --width', 'Target page width (default: 242mm)')
+  .option('--height', 'Target page height')
+  .option('-f, --format', 'Paper format (e.g., A4, Letter)')
   .option('--puppeteer-arg', 'Puppeteer launch argument')
   .option('--stdin', 'Read resume from stdin')
   .action(
@@ -112,6 +131,15 @@ cli
       const rendered = await render(resume, themeModule)
       const exported = await pdf(rendered, resume, themeModule, {
         args: [opts['puppeteer-arg'] ?? []].flat(),
+        ...(opts['single-page'] !== undefined && {
+          singlePage: opts['single-page'],
+        }),
+        ...(opts['multi-page'] !== undefined && {
+          multiPage: opts['multi-page'],
+        }),
+        ...(opts.width !== undefined && { width: opts.width }),
+        ...(opts.height !== undefined && { height: opts.height }),
+        ...(opts.format !== undefined && { format: opts.format }),
       })
       await writeFile(outputFilename, exported)
 
