@@ -12,7 +12,7 @@ import { init, pdf, render, validate } from '../src/index.js'
 vi.mock('node:fs/promises', async () => ({
   readFile: vi
     .fn()
-    .mockResolvedValueOnce(JSON.stringify({ name: 'folio', version: '0.0.0' })),
+    .mockResolvedValueOnce(JSON.stringify({ name: 'cvnt', version: '0.0.0' })),
   writeFile: vi.fn(),
 }))
 

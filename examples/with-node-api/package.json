@@ -2,11 +2,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "init": "folio init",
+    "init": "cvnt init",
     "start": "node index.js"
   },
   "dependencies": {
-    "folio": "latest",
+    "cvnt": "latest",
     "jsonresume-theme-even": "^0.26.0"
   }
 }

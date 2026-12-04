@@ -1,6 +1,6 @@
 # JSON Resume theme example
 
-This example shows how to use Folio with a JSON Resume theme, [Even](https://github.com/rbardini/jsonresume-theme-even).
+This example shows how to use cvnt with a JSON Resume theme, [Even](https://github.com/rbardini/jsonresume-theme-even).
 
 ## How to use
 

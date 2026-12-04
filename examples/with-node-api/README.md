@@ -1,6 +1,6 @@
 # Node.js API example
 
-This example shows how to use Folio with its Node.js API.
+This example shows how to use cvnt with its Node.js API.
 
 ## How to use
 

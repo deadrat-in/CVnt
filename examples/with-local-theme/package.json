@@ -2,11 +2,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "init": "folio init",
-    "start": "folio --theme jsonresume-theme-local"
+    "init": "cvnt init",
+    "start": "cvnt --theme jsonresume-theme-local"
   },
   "dependencies": {
-    "folio": "latest",
+    "cvnt": "latest",
     "jsonresume-theme-local": "file:./theme"
   }
 }

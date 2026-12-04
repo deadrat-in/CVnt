@@ -1,6 +1,6 @@
 # Local theme example
 
-This example shows how to use Folio with a local theme.
+This example shows how to use cvnt with a local theme.
 
 ## How to use
 
