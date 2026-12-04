@@ -114,8 +114,11 @@ cli
   .option('-s, --single-page', 'Render exact-height single-page PDF (default)')
   .option('-m, --multi-page', 'Render standard multi-page PDF')
   .option('-w, --width', 'Target page width (default: 242mm)')
-  .option('--height', 'Target page height')
-  .option('-f, --format', 'Paper format (e.g., A4, Letter)')
+  .option('--height', 'Target page height (requires --multi-page)')
+  .option(
+    '-f, --format',
+    'Paper format, e.g. A4, Letter (requires --multi-page)',
+  )
   .option('--puppeteer-arg', 'Puppeteer launch argument')
   .option('--stdin', 'Read resume from stdin')
   .action(

@@ -3,6 +3,7 @@ import * as theme from 'jsonresume-theme-even'
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { text } from 'node:stream/consumers'
+import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { describe, expect, it, vi } from 'vitest'
 import { cli } from '../src/cli.js'
@@ -406,7 +407,9 @@ describe('export', () => {
 
   it('supports CommonJS themes', async () => {
     const resume = {}
-    const cjsThemePath = resolve('examples/with-local-theme/theme/index.js')
+    const cjsThemePath = pathToFileURL(
+      resolve('examples/with-local-theme/theme/index.js'),
+    ).href
 
     vi.mocked(readFile).mockResolvedValueOnce(JSON.stringify(resume))
     vi.mocked(render).mockResolvedValueOnce('cjs-rendered')

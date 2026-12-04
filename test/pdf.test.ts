@@ -69,12 +69,12 @@ describe('pdf', () => {
     expect(puppeteer.launch).toHaveBeenCalledWith({ args: [] })
     expect(mockPage.setViewport).toHaveBeenCalledWith({
       width: 915,
-      height: 1200,
+      height: 1,
       deviceScaleFactor: 1,
     })
     expect(mockPage.emulateMediaType).toHaveBeenCalledWith('print')
     expect(mockPage.addStyleTag).toHaveBeenCalledWith({
-      content: expect.stringContaining('break-inside: auto !important'),
+      content: expect.stringContaining('break-before: auto !important'),
     })
     expect(mockPage.pdf).toHaveBeenCalledWith({
       printBackground: true,
@@ -99,7 +99,7 @@ describe('pdf', () => {
 
     expect(mockPage.setViewport).toHaveBeenCalledWith({
       width: 794,
-      height: 1200,
+      height: 1,
       deviceScaleFactor: 1,
     })
     expect(mockPage.pdf).toHaveBeenNthCalledWith(
@@ -159,6 +159,30 @@ describe('pdf', () => {
       .mockResolvedValueOnce(800)
     await pdf('html', multiMetaResume, theme, { singlePage: true })
     expect(mockPage.emulateMediaType).toHaveBeenCalledWith('print')
+  })
+
+  it('normalizes pt widths to px and throws if single-page fit fails', async () => {
+    const resume = require('@jsonresume/schema/sample.resume.json') as Resume
+    const theme = { render: vi.fn(() => 'html') }
+
+    await pdf('html', resume, theme, { width: '432pt' })
+    expect(mockPage.pdf).toHaveBeenCalledWith(
+      expect.objectContaining({ width: '576px' }),
+    )
+
+    mockPage.evaluate
+      .mockReset()
+      .mockResolvedValueOnce(undefined)
+      .mockResolvedValueOnce(800)
+    mockPage.pdf
+      .mockReset()
+      .mockResolvedValue(Buffer.from('/Type /Page /Type /Page '))
+
+    await expect(pdf('html', resume, theme)).rejects.toThrow(
+      'Failed to fit resume onto a single page after 10 attempts',
+    )
+    expect(mockPage.pdf).toHaveBeenCalledTimes(10)
+    expect(mockBrowser.close).toHaveBeenCalled()
   })
 
   it('exports a resume to PDF with custom Puppeteer args', async () => {

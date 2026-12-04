@@ -18,10 +18,10 @@ npm install folio jsonresume-theme-even # or your theme of choice
 ## Usage
 
 ```console
-$ resumed --help
+$ folio --help
 
   Usage
-    $ resumed <command> [options]
+    $ folio <command> [options]
 
   Available Commands
     render      Render resume
@@ -30,8 +30,8 @@ $ resumed --help
     validate    Validate resume
 
   For more info, run any command with the `--help` flag
-    $ resumed render --help
-    $ resumed export --help
+    $ folio render --help
+    $ folio export --help
 
   Options
     -v, --version    Displays current version
@@ -46,7 +46,7 @@ See [examples](examples).
 
 Render resume.
 
-**Usage:** `resumed render [filename] [options]`
+**Usage:** `folio render [filename] [options]`
 
 **Options:**
 
@@ -57,14 +57,19 @@ Render resume.
 
 ### `export`
 
-Export resume to PDF.
+Export resume to PDF (single-page by default).
 
-**Usage:** `resumed export [filename] [options]`
+**Usage:** `folio export [filename] [options]`
 
 **Options:**
 
 - `-o, --output`: Output filename
 - `-t, --theme`: Theme to use
+- `-s, --single-page`: Render exact-height single-page PDF (default)
+- `-m, --multi-page`: Render standard multi-page PDF
+- `-w, --width`: Target page width (default: `242mm`)
+- `--height`: Target page height (requires `--multi-page`)
+- `-f, --format`: Paper format, e.g., `A4`, `Letter` (requires `--multi-page`)
 - `--puppeteer-arg`: Puppeteer launch argument
 - `--stdin`: Read resume from standard input
 - `-h, --help`: Displays help message
@@ -73,7 +78,7 @@ Export resume to PDF.
 
 Create sample resume.
 
-**Usage:** `resumed init [filename] [options]`
+**Usage:** `folio init [filename] [options]`
 
 **Aliases:** `create`
 
@@ -85,7 +90,7 @@ Create sample resume.
 
 Validate resume.
 
-**Usage:** `resumed validate [filename] [options]`
+**Usage:** `folio validate [filename] [options]`
 
 **Options:**
 

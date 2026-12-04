@@ -99,7 +99,7 @@ export const pdf = async (
 
       await page.setViewport({
         width: widthPx,
-        height: 1200,
+        height: 1,
         deviceScaleFactor: 1,
       })
       // Puppeteer 25 dropped `networkidle0` from `setContent`, so wait for the
@@ -110,7 +110,7 @@ export const pdf = async (
 
       await page.addStyleTag({
         content:
-          '* { break-inside: auto !important; page-break-inside: auto !important; }',
+          '* { break-inside: auto !important; page-break-inside: auto !important; break-before: auto !important; page-break-before: auto !important; break-after: auto !important; page-break-after: auto !important; }',
       })
 
       const contentHeight = await page.evaluate(() => {
@@ -119,13 +119,14 @@ export const pdf = async (
         return Math.max(
           body.scrollHeight,
           body.offsetHeight,
-          html.clientHeight,
           html.scrollHeight,
           html.offsetHeight,
         )
       })
 
-      pdfOptions.width = targetWidth
+      pdfOptions.width = /\d\s*pt$/i.test(String(targetWidth).trim())
+        ? `${widthPx}px`
+        : targetWidth
       pdfOptions.margin ??= {
         top: '12mm',
         right: '12mm',
@@ -136,21 +137,22 @@ export const pdf = async (
 
       let heightPx = contentHeight + 240
       let attempts = 0
-      let pdfBuffer: Uint8Array
 
-      do {
-        pdfBuffer = await page.pdf({
+      while (attempts < 10) {
+        const pdfBuffer = await page.pdf({
           ...pdfOptions,
           height: `${heightPx}px`,
         })
         if (getPdfPageCount(pdfBuffer) === 1) {
-          break
+          return pdfBuffer
         }
         heightPx += 40
         attempts++
-      } while (attempts < 10)
+      }
 
-      return pdfBuffer
+      throw new Error(
+        'Failed to fit resume onto a single page after 10 attempts',
+      )
     }
 
     await page.setContent(html)
