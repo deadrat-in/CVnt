@@ -1,5 +1,10 @@
 # cvnt
 
+<!-- cvnt:start -->
+
+**cvnt** stands for _CV New Technology_
+<!-- cvnt:end -->
+
 Lightweight [JSON Resume](https://jsonresume.org/) CLI and library with **single-page PDF export by default**, built on [`rbardini/resumed`](https://github.com/rbardini/resumed).
 
 - **Single-page PDF by default:** Automatically measures content height and exports any theme onto a single continuous page.

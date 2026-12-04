@@ -8,10 +8,27 @@ import type { PDFRenderOptions, Resume, Theme } from './types.js'
 import { readInput } from './utils.js'
 
 type RenderOptions = {
+  about?: boolean
   output?: string
   stdin?: boolean
   theme?: string
 }
+
+const CVNT_NAMES = [
+  'CV New Technology',
+  'CV Node Toolkit',
+  'CV Not Tedious',
+  'CV, Now Typeset',
+  'CV Node Transformer',
+  'CV Network Terminal',
+  'CV Nested Templates',
+  'CV Not Telling',
+  'Curriculum Vitae, Next-gen Technology',
+  'Certainly Valid, Never Tested',
+  'Cover Very Nicely, Tersely',
+  'Compiles Variously, Nobody Tells',
+  'Check Verbosity, Not Typos',
+]
 
 type ExportOptions = RenderOptions & {
   'single-page'?: boolean
@@ -88,11 +105,18 @@ cli
   .option('-o, --output', 'Output filename')
   .option('-t, --theme', 'Theme to use')
   .option('--stdin', 'Read resume from stdin')
+  .option('--about', 'Show what cvnt stands for')
   .action(
     async (
       filename: string | undefined,
-      { output, stdin, theme }: RenderOptions,
+      { about, output, stdin, theme }: RenderOptions,
     ) => {
+      if (about) {
+        const pick = CVNT_NAMES[Math.floor(Math.random() * CVNT_NAMES.length)]
+        console.log(`cvnt stands for ${styleText('cyan', pick!)}`)
+        return
+      }
+
       const input = getInputFilename(filename, stdin)
       const outputFilename =
         output ?? getOutputFilename(input, OutputFormat.Html)
