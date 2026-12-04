@@ -114,6 +114,9 @@ cli
       if (about) {
         const pick = CVNT_NAMES[Math.floor(Math.random() * CVNT_NAMES.length)]
         console.log(`cvnt stands for ${styleText('cyan', pick!)}`)
+        console.log(
+          'Any resemblance to other words is a coincidence of the alphabet.',
+        )
         return
       }
 

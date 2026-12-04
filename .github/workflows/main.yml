@@ -1,4 +1,5 @@
 name: Main
+
 on:
   push:
     branches:
@@ -34,33 +35,3 @@ jobs:
 
       - name: Coverage
         uses: codecov/codecov-action@v7
-
-  release:
-    name: Release
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      issues: write
-      pull-requests: write
-      id-token: write
-    needs: build
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: '.nvmrc'
-
-      - name: Install and build
-        run: npm ci
-
-      - name: Release
-        uses: cycjimmy/semantic-release-action@v6
-        with:
-          extra_plugins: |
-            conventional-changelog-conventionalcommits@9
-        if: github.ref == 'refs/heads/main'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
