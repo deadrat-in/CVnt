@@ -25,7 +25,7 @@ if (!match) {
   process.exit(1)
 }
 
-const line = n => `**cvnt** stands for *${n}*`
+const line = n => `**cvnt** stands for _${n}_`
 const pool = names.filter(n => match[2].trim() !== line(n))
 const pick = pool[Math.floor(Math.random() * pool.length)]
 
