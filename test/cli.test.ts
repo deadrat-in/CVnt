@@ -251,8 +251,11 @@ describe('render', () => {
   it('prints a random expansion with --about', async () => {
     await cli.parse(['', '', '--about'])
 
-    expect(logSpy).toHaveBeenCalledTimes(1)
+    expect(logSpy).toHaveBeenCalledTimes(2)
     expect(logSpy.mock.calls[0][0]).toMatch(/^cvnt stands for .+/)
+    expect(logSpy.mock.calls[1][0]).toBe(
+      'Any resemblance to other words is a coincidence of the alphabet.',
+    )
   })
 })
 

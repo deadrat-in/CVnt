@@ -1,10 +1,6 @@
 # cvnt
 
-<!-- cvnt:start -->
-**cvnt** stands for *CV New Technology*
-<!-- cvnt:end -->
-
-Lightweight [JSON Resume](https://jsonresume.org/) CLI and library with **single-page PDF export by default**, built on [`rbardini/resumed`](https://github.com/rbardini/resumed).
+Lightweight [JSON Resume](https://jsonresume.org/) CLI and library with **single-page PDF export by default**.
 
 - **Single-page PDF by default:** Automatically measures content height and exports any theme onto a single continuous page.
 - **Any theme:** Supports both ESM and CommonJS `jsonresume-theme-*` packages.
@@ -60,6 +56,7 @@ Options:
 - `-o, --output`: Output filename (default: `<filename>.html`)
 - `-t, --theme`: Theme to use
 - `--stdin`: Read resume from standard input
+- `--about`: Show what `cvnt` stands for
 - `-h, --help`: Displays this message
 
 ### `init` (alias `create`)
@@ -95,3 +92,12 @@ You can configure defaults directly in your `resume.json`:
 ```
 
 CLI flags always take precedence over `meta` fields. See [examples](examples) for more usage patterns.
+
+---
+
+<!-- cvnt:start -->
+
+**cvnt** stands for _CV New Technology_
+<!-- cvnt:end -->
+
+Any resemblance to other words is a coincidence of the alphabet.
