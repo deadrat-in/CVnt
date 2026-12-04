@@ -5,6 +5,8 @@ export type PDFRenderOptions = PDFOptions
 export type Resume = ResumeSchema & {
   meta?: {
     pdfRenderOptions?: PDFRenderOptions
+    singlePage?: boolean
+    multiPage?: boolean
   }
 }
 
