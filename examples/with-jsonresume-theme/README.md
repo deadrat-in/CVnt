@@ -7,7 +7,7 @@ This example shows how to use cvnt with a JSON Resume theme, [Even](https://gith
 Clone this example with [degit](https://github.com/Rich-Harris/degit), install dependencies, create and render resume:
 
 ```sh
-npx degit deadrat-in/folio/examples/with-jsonresume-theme
+npx degit deadrat-in/CVnt/examples/with-jsonresume-theme
 npm install
 npm run init
 npm start

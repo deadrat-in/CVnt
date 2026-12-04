@@ -16,13 +16,13 @@
     "pdf",
     "single-page"
   ],
-  "homepage": "https://github.com/deadrat-in/folio",
+  "homepage": "https://github.com/deadrat-in/CVnt",
   "bugs": {
-    "url": "https://github.com/deadrat-in/folio/issues"
+    "url": "https://github.com/deadrat-in/CVnt/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deadrat-in/folio.git"
+    "url": "git+https://github.com/deadrat-in/CVnt.git"
   },
   "license": "MIT",
   "author": {

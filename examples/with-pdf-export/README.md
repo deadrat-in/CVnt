@@ -7,7 +7,7 @@ This example shows how to use cvnt with [Puppeteer](https://pptr.dev/) to manual
 Clone this example with [degit](https://github.com/Rich-Harris/degit), install dependencies, create and render resume:
 
 ```sh
-npx degit deadrat-in/folio/examples/with-pdf-export
+npx degit deadrat-in/CVnt/examples/with-pdf-export
 npm install
 npm run init
 npm start

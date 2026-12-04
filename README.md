@@ -15,7 +15,7 @@ Lightweight [JSON Resume](https://jsonresume.org/) CLI and library with **single
 ## Installation
 
 ```shell
-npm install cvnt jsonresume-theme-even # or any jsonresume-theme-*
+npm install @deadrat/cvnt jsonresume-theme-even # or any jsonresume-theme-*
 ```
 
 ## Quick Start
