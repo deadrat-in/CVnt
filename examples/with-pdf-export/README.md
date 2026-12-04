@@ -1,6 +1,6 @@
 # PDF export example
 
-This example shows how to use Folio with [Puppeteer](https://pptr.dev/) to manually export a resume to PDF.
+This example shows how to use cvnt with [Puppeteer](https://pptr.dev/) to manually export a resume to PDF.
 
 ## How to use
 

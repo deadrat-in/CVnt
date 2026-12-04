@@ -2,11 +2,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "init": "folio init",
-    "start": "cat resume.json | folio --stdin --theme jsonresume-theme-even"
+    "init": "cvnt init",
+    "start": "cat resume.json | cvnt --stdin --theme jsonresume-theme-even"
   },
   "dependencies": {
-    "folio": "latest",
+    "cvnt": "latest",
     "jsonresume-theme-even": "^0.26.0"
   }
 }

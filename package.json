@@ -1,12 +1,13 @@
 {
-  "name": "folio",
-  "version": "0.0.0-development",
+  "name": "cvnt",
+  "version": "1.0.0",
   "description": "Lightweight JSON Resume CLI and library with single-page PDF export as the default",
   "keywords": [
     "resume",
     "json",
     "jsonresume",
     "cli",
+    "cvnt",
     "folio",
     "resumed",
     "curriculum",
@@ -37,7 +38,9 @@
     }
   },
   "types": "./dist/index.d.ts",
-  "bin": "./bin/folio.js",
+  "bin": {
+    "cvnt": "bin/cvnt.js"
+  },
   "files": [
     "bin",
     "dist"

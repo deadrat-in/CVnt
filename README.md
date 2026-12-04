@@ -1,4 +1,4 @@
-# Folio
+# cvnt
 
 Lightweight [JSON Resume](https://jsonresume.org/) CLI and library with **single-page PDF export by default**, built on [`rbardini/resumed`](https://github.com/rbardini/resumed).
 
@@ -10,14 +10,14 @@ Lightweight [JSON Resume](https://jsonresume.org/) CLI and library with **single
 ## Installation
 
 ```shell
-npm install folio jsonresume-theme-even # or any jsonresume-theme-*
+npm install cvnt jsonresume-theme-even # or any jsonresume-theme-*
 ```
 
 ## Quick Start
 
 ```shell
-folio init
-folio export -t jsonresume-theme-even
+cvnt init
+cvnt export -t jsonresume-theme-even
 ```
 
 ## Commands
@@ -27,7 +27,7 @@ folio export -t jsonresume-theme-even
 Export resume to PDF (single-page by default).
 
 ```shell
-folio export [filename] [options]
+cvnt export [filename] [options]
 ```
 
 Options:
@@ -48,7 +48,7 @@ Options:
 Render resume to HTML.
 
 ```shell
-folio render [filename] [options]
+cvnt render [filename] [options]
 ```
 
 Options:
@@ -63,7 +63,7 @@ Options:
 Create a sample `resume.json`.
 
 ```shell
-folio init [filename]
+cvnt init [filename]
 ```
 
 ### `validate`
@@ -71,7 +71,7 @@ folio init [filename]
 Validate a resume against the JSON Resume schema.
 
 ```shell
-folio validate [filename] [--stdin]
+cvnt validate [filename] [--stdin]
 ```
 
 ## Resume `meta` Options
