@@ -2,12 +2,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "init": "resumed init",
+    "init": "folio init",
     "start": "node index.js"
   },
   "dependencies": {
+    "folio": "latest",
     "jsonresume-theme-even": "^0.26.0",
-    "puppeteer": "^25.0.0",
-    "resumed": "^7.0.0"
+    "puppeteer": "^25.0.0"
   }
 }

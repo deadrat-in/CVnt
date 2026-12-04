@@ -2,11 +2,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "init": "resumed init",
-    "start": "resumed --theme jsonresume-theme-local"
+    "init": "folio init",
+    "start": "folio --theme jsonresume-theme-local"
   },
   "dependencies": {
-    "jsonresume-theme-local": "file:./theme",
-    "resumed": "^7.0.0"
+    "folio": "latest",
+    "jsonresume-theme-local": "file:./theme"
   }
 }

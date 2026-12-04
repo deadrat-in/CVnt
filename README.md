@@ -1,118 +1,93 @@
 # Folio
 
-👔 Lightweight [JSON Resume](https://jsonresume.org/) CLI and library with **single-page PDF export as the default**, based on [`rbardini/resumed`](https://github.com/rbardini/resumed).
+Lightweight [JSON Resume](https://jsonresume.org/) CLI and library with **single-page PDF export by default**, built on [`rbardini/resumed`](https://github.com/rbardini/resumed).
 
-- 📄 Single-page exact-height PDF export by default (works with any theme)
-- 📦 Pure ESM package with ESM & CommonJS theme support
-- 🧩 CLI and Node.js API
-- 🤖 TypeScript typings
-- ⏱️ Async render support
-- 🧪 Full test coverage
+- **Single-page PDF by default:** Automatically measures content height and exports any theme onto a single continuous page.
+- **Any theme:** Supports both ESM and CommonJS `jsonresume-theme-*` packages.
+- **CLI & Node.js API:** Use from the terminal or import `render`, `pdf`, `init`, and `validate` programmatically.
+- **TypeScript & JSONC:** Ships with full TypeScript types and strips comments from `resume.json`.
 
 ## Installation
 
 ```shell
-npm install folio jsonresume-theme-even # or your theme of choice
+npm install folio jsonresume-theme-even # or any jsonresume-theme-*
 ```
 
-## Usage
+## Quick Start
 
-```console
-$ folio --help
-
-  Usage
-    $ folio <command> [options]
-
-  Available Commands
-    render      Render resume
-    export      Export resume to PDF
-    init        Create sample resume
-    validate    Validate resume
-
-  For more info, run any command with the `--help` flag
-    $ folio render --help
-    $ folio export --help
-
-  Options
-    -v, --version    Displays current version
-    -h, --help       Displays this message
+```shell
+folio init
+folio export -t jsonresume-theme-even
 ```
-
-See [examples](examples).
 
 ## Commands
-
-### `render` (default)
-
-Render resume.
-
-**Usage:** `folio render [filename] [options]`
-
-**Options:**
-
-- `-o`, `--output`: Output filename
-- `-t`, `--theme`: Theme to use
-- `--stdin`: Read resume from standard input
-- `-h`, `--help`: Display help message
 
 ### `export`
 
 Export resume to PDF (single-page by default).
 
-**Usage:** `folio export [filename] [options]`
+```shell
+folio export [filename] [options]
+```
 
-**Options:**
+Options:
 
-- `-o, --output`: Output filename
-- `-t, --theme`: Theme to use
+- `-o, --output`: Output filename (default: `<filename>.pdf`)
+- `-t, --theme`: Theme to use (or set `meta.theme` in your resume)
 - `-s, --single-page`: Render exact-height single-page PDF (default)
-- `-m, --multi-page`: Render standard multi-page PDF
+- `-m, --multi-page`: Render standard paginated PDF
 - `-w, --width`: Target page width (default: `242mm`)
 - `--height`: Target page height (requires `--multi-page`)
 - `-f, --format`: Paper format, e.g., `A4`, `Letter` (requires `--multi-page`)
-- `--puppeteer-arg`: Puppeteer launch argument
+- `--puppeteer-arg`: Extra Puppeteer launch argument
 - `--stdin`: Read resume from standard input
-- `-h, --help`: Displays help message
+- `-h, --help`: Displays this message
 
-### `init`
+### `render` (default)
 
-Create sample resume.
+Render resume to HTML.
 
-**Usage:** `folio init [filename] [options]`
+```shell
+folio render [filename] [options]
+```
 
-**Aliases:** `create`
+Options:
 
-**Options:**
+- `-o, --output`: Output filename (default: `<filename>.html`)
+- `-t, --theme`: Theme to use
+- `--stdin`: Read resume from standard input
+- `-h, --help`: Displays this message
 
-- `-h`, `--help`: Display help message
+### `init` (alias `create`)
+
+Create a sample `resume.json`.
+
+```shell
+folio init [filename]
+```
 
 ### `validate`
 
-Validate resume.
+Validate a resume against the JSON Resume schema.
 
-**Usage:** `folio validate [filename] [options]`
+```shell
+folio validate [filename] [--stdin]
+```
 
-**Options:**
+## Resume `meta` Options
 
-- `--stdin`: Read resume from standard input
-- `-h`, `--help`: Display help message
+You can configure defaults directly in your `resume.json`:
 
-## Motivation
+```json
+{
+  "meta": {
+    "theme": "jsonresume-theme-even",
+    "singlePage": true,
+    "pdfRenderOptions": {
+      "width": "210mm"
+    }
+  }
+}
+```
 
-[resume-cli](https://github.com/jsonresume/resume-cli) is the original command line tool for [JSON Resume](https://jsonresume.org/), the open source initiative to create a JSON-based standard for resumes. It has served the community well for years, but its broad scope and aging codebase has become increasingly harder to maintain.
-
-Resumed is a _complete reimplementation_ of resume-cli, using more modern technologies while dropping certain features, to remain small and focused.
-
-### Theme resolution
-
-Resumed does not install any themes. You must [pick and install one](https://www.npmjs.com/search?q=jsonresume-theme) yourself, and specify your choice via the `--theme` option or the `.meta.theme` field of your resume.
-
-In contrast, resume-cli comes with a default theme, and only supports the `--theme` option. This is fine for most users, but it ties the default theme package release cycle to that of the CLI, and may be a little more verbose.
-
-### Interface
-
-While both tools can be used from the command line, Resumed also provides a fully-tested, strongly-typed Node.js API to create, validate and render resumes programatically.
-
-### Other features
-
-Resumed makes some compromises in terms of features, such as no local previews or YAML format support. If you miss any of these, you can combine Resumed with other tools or continue using [resume-cli](https://github.com/jsonresume/resume-cli) (archived).
+CLI flags always take precedence over `meta` fields. See [examples](examples) for more usage patterns.
