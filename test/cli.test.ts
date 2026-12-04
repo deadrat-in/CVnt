@@ -428,6 +428,28 @@ describe('export', () => {
       { args: [] },
     )
   })
+
+  it('exports a resume with explicit --single-page flag', async () => {
+    const resume = { meta: { multiPage: true } }
+
+    vi.mocked(readFile).mockResolvedValueOnce(JSON.stringify(resume))
+    vi.mocked(render).mockResolvedValueOnce('rendered')
+    vi.mocked(pdf).mockResolvedValueOnce(new TextEncoder().encode('pdf'))
+
+    await cli.parse([
+      '',
+      '',
+      'export',
+      '--theme',
+      'jsonresume-theme-even',
+      '--single-page',
+    ])
+
+    expect(pdf).toHaveBeenCalledWith('rendered', resume, theme, {
+      args: [],
+      singlePage: true,
+    })
+  })
 })
 
 describe('validate', () => {

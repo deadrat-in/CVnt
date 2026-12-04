@@ -185,6 +185,27 @@ describe('pdf', () => {
     expect(mockBrowser.close).toHaveBeenCalled()
   })
 
+  it('preserves explicit pdfRenderOptions margin and width in single-page mode', async () => {
+    const resume: Resume = {
+      meta: {
+        pdfRenderOptions: {
+          width: '210mm',
+          margin: { top: '5mm', right: '5mm', bottom: '5mm', left: '5mm' },
+        },
+      },
+    }
+    const theme = { render: vi.fn(() => 'html') }
+
+    await pdf('html', resume, theme)
+
+    expect(mockPage.pdf).toHaveBeenCalledWith({
+      printBackground: true,
+      width: '210mm',
+      margin: { top: '5mm', right: '5mm', bottom: '5mm', left: '5mm' },
+      height: '1040px',
+    })
+  })
+
   it('exports a resume to PDF with custom Puppeteer args', async () => {
     const resume = require('@jsonresume/schema/sample.resume.json') as Resume
     const theme = {
