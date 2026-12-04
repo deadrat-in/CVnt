@@ -6,7 +6,7 @@
     "start": "cat resume.json | cvnt --stdin --theme jsonresume-theme-even"
   },
   "dependencies": {
-    "cvnt": "latest",
+    "@deadrat/cvnt": "latest",
     "jsonresume-theme-even": "^0.26.0"
   }
 }

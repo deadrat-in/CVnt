@@ -247,6 +247,13 @@ describe('render', () => {
 
     expect(render).not.toHaveBeenCalled()
   })
+
+  it('prints a random expansion with --about', async () => {
+    await cli.parse(['', '', '--about'])
+
+    expect(logSpy).toHaveBeenCalledTimes(1)
+    expect(logSpy.mock.calls[0][0]).toMatch(/^cvnt stands for .+/)
+  })
 })
 
 describe('export', () => {

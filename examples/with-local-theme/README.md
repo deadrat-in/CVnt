@@ -7,7 +7,7 @@ This example shows how to use cvnt with a local theme.
 Clone this example with [degit](https://github.com/Rich-Harris/degit), install dependencies, create and render resume:
 
 ```sh
-npx degit deadrat-in/folio/examples/with-local-theme
+npx degit deadrat-in/CVnt/examples/with-local-theme
 npm install
 npm run init
 npm start

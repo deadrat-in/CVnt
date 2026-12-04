@@ -1,5 +1,5 @@
 {
-  "name": "cvnt",
+  "name": "@deadrat/cvnt",
   "version": "1.0.0",
   "description": "Lightweight JSON Resume CLI and library with single-page PDF export as the default",
   "keywords": [
@@ -16,13 +16,13 @@
     "pdf",
     "single-page"
   ],
-  "homepage": "https://github.com/deadrat-in/folio",
+  "homepage": "https://github.com/deadrat-in/CVnt",
   "bugs": {
-    "url": "https://github.com/deadrat-in/folio/issues"
+    "url": "https://github.com/deadrat-in/CVnt/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deadrat-in/folio.git"
+    "url": "git+https://github.com/deadrat-in/CVnt.git"
   },
   "license": "MIT",
   "author": {

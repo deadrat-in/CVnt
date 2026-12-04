@@ -7,7 +7,7 @@ This example shows how to read a resume from standard input.
 Clone this example with [degit](https://github.com/Rich-Harris/degit), install dependencies, create and render resume:
 
 ```sh
-npx degit deadrat-in/folio/examples/with-stdin
+npx degit deadrat-in/CVnt/examples/with-stdin
 npm install
 npm run init
 npm start
