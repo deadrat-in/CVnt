@@ -1,8 +1,7 @@
 # cvnt
 
 <!-- cvnt:start -->
-
-**cvnt** stands for _CV New Technology_
+**cvnt** stands for *CV New Technology*
 <!-- cvnt:end -->
 
 Lightweight [JSON Resume](https://jsonresume.org/) CLI and library with **single-page PDF export by default**, built on [`rbardini/resumed`](https://github.com/rbardini/resumed).
