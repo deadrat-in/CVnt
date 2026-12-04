@@ -97,7 +97,7 @@ CLI flags always take precedence over `meta` fields. See [examples](examples) fo
 
 <!-- cvnt:start -->
 
-**cvnt** stands for _CV, Now Typeset_
+**cvnt** stands for _CV Node Transformer_
 <!-- cvnt:end -->
 
 Any resemblance to other words is a coincidence of the alphabet.
