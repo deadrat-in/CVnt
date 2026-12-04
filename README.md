@@ -96,7 +96,8 @@ CLI flags always take precedence over `meta` fields. See [examples](examples) fo
 ---
 
 <!-- cvnt:start -->
-**cvnt** stands for *CV Not Tedious*
+
+**cvnt** stands for _CV Not Tedious_
 <!-- cvnt:end -->
 
 Any resemblance to other words is a coincidence of the alphabet.
