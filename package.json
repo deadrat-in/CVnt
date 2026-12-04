@@ -25,10 +25,16 @@
   },
   "license": "MIT",
   "author": {
-    "name": "Rafael Bardini",
-    "email": "rafael@rbardini.com",
-    "url": "https://rbardini.com/"
+    "name": "Jay S",
+    "url": "https://github.com/deadrat-in"
   },
+  "contributors": [
+    {
+      "name": "Rafael Bardini",
+      "email": "rafael@rbardini.com",
+      "url": "https://rbardini.com/"
+    }
+  ],
   "type": "module",
   "exports": {
     ".": {

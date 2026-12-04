@@ -25,9 +25,9 @@ if (!match) {
   process.exit(1)
 }
 
-const line = n => `**cvnt** stands for *${n}*`
+const line = n => `**cvnt** stands for _${n}_`
 const pool = names.filter(n => match[2].trim() !== line(n))
 const pick = pool[Math.floor(Math.random() * pool.length)]
 
-fs.writeFileSync(file, readme.replace(re, `$1\n${line(pick)}\n$3`))
+fs.writeFileSync(file, readme.replace(re, `$1\n\n${line(pick)}\n$3`))
 console.log(pick)
