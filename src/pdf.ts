@@ -97,8 +97,18 @@ export const pdf = async (
       const targetWidth = width || pdfOptions.width || '242mm'
       const widthPx = parseDimensionToPx(targetWidth, 915)
 
+      pdfOptions.margin ??= {
+        top: '12mm',
+        right: '12mm',
+        bottom: '12mm',
+        left: '12mm',
+      }
+      const marginLeftPx = parseDimensionToPx(pdfOptions.margin.left, 0)
+      const marginRightPx = parseDimensionToPx(pdfOptions.margin.right, 0)
+      const viewportWidth = Math.max(1, widthPx - marginLeftPx - marginRightPx)
+
       await page.setViewport({
-        width: widthPx,
+        width: viewportWidth,
         height: 1,
         deviceScaleFactor: 1,
       })
@@ -127,15 +137,11 @@ export const pdf = async (
       pdfOptions.width = /\d\s*pt$/i.test(String(targetWidth).trim())
         ? `${widthPx}px`
         : targetWidth
-      pdfOptions.margin ??= {
-        top: '12mm',
-        right: '12mm',
-        bottom: '12mm',
-        left: '12mm',
-      }
+      pdfOptions.preferCSSPageSize = false
       delete pdfOptions.format
 
       let heightPx = contentHeight + 240
+      let stepPx = 40
       let attempts = 0
 
       while (attempts < 10) {
@@ -146,7 +152,8 @@ export const pdf = async (
         if (getPdfPageCount(pdfBuffer) === 1) {
           return pdfBuffer
         }
-        heightPx += 40
+        heightPx += stepPx
+        stepPx *= 2
         attempts++
       }
 
