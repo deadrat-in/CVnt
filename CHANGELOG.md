@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/deadrat-in/CVnt/compare/v0.1.0...v0.1.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* account for margins and use exponential backoff in single-page PDF fit ([#15](https://github.com/deadrat-in/CVnt/issues/15)) ([100e01e](https://github.com/deadrat-in/CVnt/commit/100e01e114fd1a773254c67220ae581719bbed96))
+
 ## 0.1.0 (2026-12-04)
 
 
