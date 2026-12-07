@@ -68,7 +68,7 @@ describe('pdf', () => {
     expect(result).toEqual(Buffer.from('/Type /Page '))
     expect(puppeteer.launch).toHaveBeenCalledWith({ args: [] })
     expect(mockPage.setViewport).toHaveBeenCalledWith({
-      width: 915,
+      width: 825,
       height: 1,
       deviceScaleFactor: 1,
     })
@@ -78,6 +78,7 @@ describe('pdf', () => {
     })
     expect(mockPage.pdf).toHaveBeenCalledWith({
       printBackground: true,
+      preferCSSPageSize: false,
       width: '242mm',
       margin: { top: '12mm', right: '12mm', bottom: '12mm', left: '12mm' },
       height: '1040px',
@@ -98,7 +99,7 @@ describe('pdf', () => {
     await pdf('html', resume, theme, { width: '210mm' })
 
     expect(mockPage.setViewport).toHaveBeenCalledWith({
-      width: 794,
+      width: 704,
       height: 1,
       deviceScaleFactor: 1,
     })
@@ -200,10 +201,46 @@ describe('pdf', () => {
 
     expect(mockPage.pdf).toHaveBeenCalledWith({
       printBackground: true,
+      preferCSSPageSize: false,
       width: '210mm',
       margin: { top: '5mm', right: '5mm', bottom: '5mm', left: '5mm' },
       height: '1040px',
     })
+  })
+
+  it('overrides preferCSSPageSize and uses exponential backoff for tall @page-margin themes', async () => {
+    const resume: Resume = {
+      meta: { pdfRenderOptions: { preferCSSPageSize: true } },
+    }
+    const theme = {
+      render: vi.fn(() => '<style>@page { margin: 15mm 16mm; }</style>'),
+    }
+
+    mockPage.pdf
+      .mockResolvedValueOnce(Buffer.from('/Type /Page /Type /Page '))
+      .mockResolvedValueOnce(Buffer.from('/Type /Page /Type /Page '))
+      .mockResolvedValueOnce(Buffer.from('/Type /Page /Type /Page '))
+      .mockResolvedValueOnce(Buffer.from('/Type /Page /Type /Page '))
+      .mockResolvedValueOnce(Buffer.from('/Type /Page /Type /Page '))
+      .mockResolvedValueOnce(Buffer.from('/Type /Page '))
+
+    const result = await pdf(
+      '<style>@page { margin: 15mm 16mm; }</style>',
+      resume,
+      theme,
+      { singlePage: true },
+    )
+
+    expect(result).toEqual(Buffer.from('/Type /Page '))
+    expect(mockPage.pdf).toHaveBeenCalledTimes(6)
+    expect(mockPage.pdf).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({ preferCSSPageSize: false, height: '1040px' }),
+    )
+    expect(mockPage.pdf).toHaveBeenNthCalledWith(
+      6,
+      expect.objectContaining({ preferCSSPageSize: false, height: '2280px' }),
+    )
   })
 
   it('exports a resume to PDF with custom Puppeteer args', async () => {
